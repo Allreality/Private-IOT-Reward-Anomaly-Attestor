@@ -1,9 +1,7 @@
-# Private-IOT-Reward-Anomaly-Attestor
-Proves that a hotspot's daily reward amount is (or is not) a // statistical outlier relative to the network, WITHOUT revealing the // amount, the network mean, or the standard deviation on-chain
-
 # Private IoT Reward Anomaly Attestor
 
 Built for the MLH Midnight Hackathon, July 17-19 2026.
+...
 
 Detects statistical anomalies in Helium IoT network reward distributions
 and privately attests to them on Midnight — without revealing the
