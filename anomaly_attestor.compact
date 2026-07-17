@@ -1,0 +1,41 @@
+pragma language_version 0.13;
+
+import CompactStandardLibrary;
+
+// Private Reward Anomaly Attestor
+//
+// Proves that a hotspot's daily reward amount is (or is not) a
+// statistical outlier relative to the network, WITHOUT revealing the
+// amount, the network mean, or the standard deviation on-chain.
+// Only the resulting boolean flag, keyed by a hash of the hotspot's
+// public key, is committed to the ledger.
+
+export ledger anomalyFlags: Map<Bytes<32>, Boolean>;
+
+// Private witnesses - supplied off-chain by detector.py, never revealed.
+// Amounts are scaled integers (x1000) since Compact circuits operate
+// over field elements, not floats.
+witness getAmount(): Uint<64>;
+witness getNetworkMeanScaled(): Uint<64>;
+witness getNetworkStddevScaled(): Uint<64>;
+witness getZThresholdScaled(): Uint<64>;
+
+export circuit attestAnomaly(hotspotKeyHash: Bytes<32>): [] {
+  const amountScaled = getAmount() * 1000;
+  const meanScaled = getNetworkMeanScaled();
+  const stddevScaled = getNetworkStddevScaled();
+  const thresholdScaled = getZThresholdScaled();
+
+  const diff = amountScaled > meanScaled
+    ? amountScaled - meanScaled
+    : meanScaled - amountScaled;
+
+  // isAnomaly <=> |amount - mean| > threshold * stddev
+  const isAnomaly = diff > (stddevScaled * thresholdScaled) / 1000;
+
+  anomalyFlags.insert(hotspotKeyHash, isAnomaly);
+}
+
+export circuit checkAnomaly(hotspotKeyHash: Bytes<32>): Boolean {
+  return anomalyFlags.lookup(hotspotKeyHash);
+}
