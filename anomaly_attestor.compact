@@ -1,4 +1,4 @@
-pragma language_version 0.13;
+pragma language_version 0.23;
 
 import CompactStandardLibrary;
 
@@ -13,29 +13,31 @@ import CompactStandardLibrary;
 export ledger anomalyFlags: Map<Bytes<32>, Boolean>;
 
 // Private witnesses - supplied off-chain by detector.py, never revealed.
-// Amounts are scaled integers (x1000) since Compact circuits operate
-// over field elements, not floats.
+// mean/stddev are plain rounded integers. The threshold is scaled by
+// 1000 (e.g. 2.5 sigma -> 2500) since Compact has no division operator,
+// so the comparison below uses cross-multiplication instead of dividing.
 witness getAmount(): Uint<64>;
-witness getNetworkMeanScaled(): Uint<64>;
-witness getNetworkStddevScaled(): Uint<64>;
+witness getNetworkMean(): Uint<64>;
+witness getNetworkStddev(): Uint<64>;
 witness getZThresholdScaled(): Uint<64>;
 
 export circuit attestAnomaly(hotspotKeyHash: Bytes<32>): [] {
-  const amountScaled = getAmount() * 1000;
-  const meanScaled = getNetworkMeanScaled();
-  const stddevScaled = getNetworkStddevScaled();
+  const amount = getAmount();
+  const mean = getNetworkMean();
+  const stddev = getNetworkStddev();
   const thresholdScaled = getZThresholdScaled();
 
-  const diff = amountScaled > meanScaled
-    ? amountScaled - meanScaled
-    : meanScaled - amountScaled;
+  const diff = amount > mean ? amount - mean : mean - amount;
 
-  // isAnomaly <=> |amount - mean| > threshold * stddev
-  const isAnomaly = diff > (stddevScaled * thresholdScaled) / 1000;
+  // isAnomaly <=> diff > threshold * stddev
+  // cross-multiplied to avoid division: diff * 1000 > thresholdScaled * stddev
+  const isAnomaly = (diff * 1000) > (thresholdScaled * stddev);
 
-  anomalyFlags.insert(hotspotKeyHash, isAnomaly);
+  // isAnomaly is derived from private witnesses, so it must be
+  // explicitly disclosed before writing it to public ledger state.
+  anomalyFlags.insert(disclose(hotspotKeyHash), disclose(isAnomaly));
 }
 
 export circuit checkAnomaly(hotspotKeyHash: Bytes<32>): Boolean {
-  return anomalyFlags.lookup(hotspotKeyHash);
+  return anomalyFlags.lookup(disclose(hotspotKeyHash));
 }

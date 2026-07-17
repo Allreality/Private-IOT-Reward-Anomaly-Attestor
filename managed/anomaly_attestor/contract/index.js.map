@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "file": "index.js",
+  "sourceRoot": "../../../",
+  "sources": ["anomaly_attestor.compact"],
+  "names": [],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;EAAA;;;;;;;;;;;;;;;;;;;;;;MAuBA,AAAA,aAeC;;;;;cAf4B,gBAAyB;;;;;;;;;;;;;;;;;;yCAAzB,gBAAyB;;;;;;;;;+CAAzB,gBAAyB;;;OAerD;MAED,AAAA,YAEC;;;;;cAF2B,gBAAyB;;;;;;;;;;;;;;;;;;yCAAzB,gBAAyB;;;;;;;;;8CAAzB,gBAAyB;;;OAEpD;;;;;;;;;;GAAC;EA1CF;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;IAYA;;;;;;;;;;yEAAoD;;;;;;;GA8BlD;EAxBF,AAAA,YAA8B;;0DAA9B,SAA8B;;;;;;;;;;;;;;GAAA;EAC9B,AAAA,iBAAmC;;0DAAnC,cAAmC;;;;;;;;;;;;;;GAAA;EACnC,AAAA,mBAAqC;;0DAArC,gBAAqC;;;;;;;;;;;;;;GAAA;EACrC,AAAA,sBAAwC;;0DAAxC,mBAAwC;;;;;;;;;;;;;;GAAA;EAExC,AAAA,gBAeC,4BAf4B,gBAAyB;UAC9C,QAAoB;UACpB,MAAuB;UACvB,QAA2B;UAC3B,iBAAuC;;UAEvC,MAAoD,GAA7C,QAAM,GAAG,MAAI;4CAAG,QAAM,IAAG,MAAI;;oBAAb,QAAM,GAAG,MAAI;;4CAAG,MAAI,IAAG,QAAM;;oBAAb,MAAI,GAAG,QAAM;QAIxC,GAA0C;UAAtD,WAAsD,UAAzC,MAAI;yBAAL,GAA0C,GAAzB,iBAAe,GAAG,QAAM;IAI3D;;;;;;;;;;2HAA6B,gBAAc;;;2HAAY,WAAS;;;wEAApD;;GACb;EAED,AAAA,eAEC,4BAF2B,gBAAyB;mCAC5C;;;;;;;;;;;;;;8HAA6B,gBAAc;;;wGAA/B;GACpB;;;;;;;;;;;;;;;;IA9BD;;;;;uCAAA;;;;;;;;;;;;;;;;4GAAoD;;;;;;uCAApD;;;;;;;;;;;;4GAAoD;;;;;;;;;;;;;;uCAApD;;;;;;;;;;;;;;;4GAAoD;;;;;;;;;;;;;;uCAApD;;;;;;;;;;;;;;;;;4GAAoD;;;;;;;;;KAAA;;;;;;;;;;;;;;;"
+}
