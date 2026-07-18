@@ -39,5 +39,15 @@ python3 detector.py --live YOUR_API_KEY 2026-07-16T00:00:00Z 2026-07-17T00:00:00
 ## Status
 
 - [x] Detector tested against real Relay API data
-- [ ] Compact contract compiled and deployed to Midnight testnet
-- [ ] End-to-end proof: witness -> circuit -> on-chain attestation
+- [x] Compact contract compiled and deployed to Midnight Preprod
+- [x] End-to-end proof: witness -> circuit -> on-chain attestation
+
+### Demo artifact (confirmed on Midnight Preprod)
+
+- **Contract address:** `0d512f2ef6363c9ea3da810a116cb8d4d265ddb7277642f05db5177df78608e8`
+- **Transaction hash:** `3099e9a7050263723dee808a94eae269fc715d1c3f29436b5c9fe66fdf9077b0`
+- **Block height:** `1,716,663`
+- **Hotspot attested:** `13s6Nsv26ytaozHzbuQQJrpBeprb5hkiKBavzaiEtVLTcG5FpGJ` (real Helium hotspot flagged from the July 16 2026 reward pull, `dc_transfer_amount: 123596909`)
+- **Disclosed hash (SHA-256 of hotspot key):** `5ac50b6259c3ef800dbd9b08a16e33b27f5701304e67dc5f5078e9fe32317e5a`
+
+Verified independently by decoding the live contract ledger state with the compiled contract's own `ledger()` function against the Preprod indexer: `anomalyFlags.size() == 1`, `anomalyFlags.member(hash) == true`, `anomalyFlags.lookup(hash) == true`. The private inputs (exact reward amount, network mean/stddev, z-score threshold) never appear on-chain — only the boolean flag keyed by the hotspot hash.
